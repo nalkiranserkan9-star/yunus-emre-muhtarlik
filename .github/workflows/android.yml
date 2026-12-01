@@ -20,6 +20,7 @@ jobs:
           mkdir app
           ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           unzip -o "$ZIP_FILE" -d app
+          sed -i "/subtitle:/d" app/lib/main.dart
 
       - name: Install Flutter
         uses: subosito/flutter-action@v2
